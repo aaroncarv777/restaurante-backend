@@ -3,6 +3,7 @@ package com.merida.tecnm.restaurant_backend.domain.service;
 import com.merida.tecnm.restaurant_backend.domain.Client;
 import com.merida.tecnm.restaurant_backend.domain.repository.ClientRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,6 +14,9 @@ public class ClientService {
 
     @Autowired
     private ClientRepository clientRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public List<Client> getAll() {
         return clientRepository.getAll();
@@ -27,15 +31,26 @@ public class ClientService {
     }
 
     public Client save(Client client) {
+        if (client.getPassword() != null && !client.getPassword().isBlank()) {
+            if (!client.getPassword().startsWith("$2a$")) {
+                client.setPassword(passwordEncoder.encode(client.getPassword()));
+            }
+        }
         return clientRepository.save(client);
     }
 
     public Optional<Client> update(String clientId, Client client) {
-        if (clientRepository.getClient(clientId).isPresent()) {
+        return clientRepository.getClient(clientId).map(existing -> {
             client.setClientId(clientId);
-            return Optional.of(clientRepository.save(client));
-        }
-        return Optional.empty();
+            if (client.getPassword() != null && !client.getPassword().isBlank()) {
+                if (!client.getPassword().startsWith("$2a$")) {
+                    client.setPassword(passwordEncoder.encode(client.getPassword()));
+                }
+            } else {
+                client.setPassword(existing.getPassword());
+            }
+            return clientRepository.save(client);
+        });
     }
 
     public boolean delete(String clientId) {
@@ -45,3 +60,4 @@ public class ClientService {
         }).orElse(false);
     }
 }
+
