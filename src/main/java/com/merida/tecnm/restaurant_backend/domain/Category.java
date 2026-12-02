@@ -11,7 +11,7 @@ public class Category {
     private String category;
 
     @JsonAlias({"estado"})
-    private boolean active;
+    private Boolean active;
 
     public Integer getCategoryId() {
         return categoryId;
@@ -29,11 +29,12 @@ public class Category {
         this.category = category;
     }
 
-    public boolean isActive() {
+    public Boolean getActive() {
         return active;
     }
 
-    public void setActive(boolean active) {
+    public void setActive(Boolean active) {
         this.active = active;
     }
 }
+

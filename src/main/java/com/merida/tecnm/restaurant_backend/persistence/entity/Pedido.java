@@ -36,7 +36,7 @@ public class Pedido {
     @JoinColumn(name = "id_mesa", insertable = false, updatable = false)
     private Mesa mesa;
 
-    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<PedidoPlatillo> platillos;
 
     public Integer getIdPedido() {

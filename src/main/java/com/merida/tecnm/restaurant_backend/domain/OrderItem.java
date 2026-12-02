@@ -5,46 +5,47 @@ import com.fasterxml.jackson.annotation.JsonAlias;
 public class OrderItem {
 
     @JsonAlias({"idPlatillo", "id"})
-    private int dishId;
+    private Integer dishId;
 
     @JsonAlias({"cantidad"})
-    private int quantity;
+    private Integer quantity;
 
     @JsonAlias({"total"})
-    private double total;
+    private Double total;
 
     @JsonAlias({"estado"})
-    private boolean active = true;
+    private Boolean active = true;
 
-    public int getDishId() {
+    public Integer getDishId() {
         return dishId;
     }
 
-    public void setDishId(int dishId) {
+    public void setDishId(Integer dishId) {
         this.dishId = dishId;
     }
 
-    public int getQuantity() {
+    public Integer getQuantity() {
         return quantity;
     }
 
-    public void setQuantity(int quantity) {
+    public void setQuantity(Integer quantity) {
         this.quantity = quantity;
     }
 
-    public double getTotal() {
+    public Double getTotal() {
         return total;
     }
 
-    public void setTotal(double total) {
+    public void setTotal(Double total) {
         this.total = total;
     }
 
-    public boolean isActive() {
+    public Boolean getActive() {
         return active;
     }
 
-    public void setActive(boolean active) {
+    public void setActive(Boolean active) {
         this.active = active;
     }
 }
+
